@@ -11,7 +11,15 @@
       en.forEach(function (x) { if (x.isIntersecting) { x.target.classList.add('in'); io.unobserve(x.target); } });
     }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
     els.forEach(function (e) { var d = e.getAttribute('data-delay'); if (d) e.style.transitionDelay = d + 'ms'; io.observe(e); });
-    cleanups.push(function () { io.disconnect(); });
+    /* Safety net for any browser where the observer misses an element that is already on screen */
+    var safety = setTimeout(function () {
+      els.forEach(function (e) {
+        if (e.classList.contains('in')) return;
+        var r = e.getBoundingClientRect();
+        if (r.height > 0 && r.top < innerHeight && r.bottom > 0) { e.classList.add('in'); io.unobserve(e); }
+      });
+    }, 1200);
+    cleanups.push(function () { clearTimeout(safety); io.disconnect(); });
   }
 
   function counters(root) {
