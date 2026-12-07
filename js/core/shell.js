@@ -39,7 +39,7 @@
   function header() {
     var nav = NAV.map(function (n) {
       var sub = n.mega ? mega(n.mega) : (n.kids ? '<div class="drop">' + n.kids.map(function (k) { return '<a href="' + k[1] + '"><b>' + k[0] + '</b><small>' + k[2] + '</small></a>'; }).join('') + '</div>' : '');
-      return '<li class="nav-i' + (sub ? ' has-sub' : '') + '" data-route="' + n.href + '"><a class="nav-a" href="' + n.href + '"' + (sub ? ' aria-haspopup="true" aria-expanded="false"' : '') + '>' + n.label + (sub ? I('chev') : '') + '</a>' + sub + '</li>';
+      return '<li class="nav-i' + (sub ? ' has-sub' : '') + (n.kids && !n.mega ? ' has-drop' : '') + '" data-route="' + n.href + '"><a class="nav-a" href="' + n.href + '"' + (sub ? ' aria-haspopup="true" aria-expanded="false"' : '') + '>' + n.label + (sub ? I('chev') : '') + '</a>' + sub + '</li>';
     }).join('');
     return '<header class="hdr" id="hdr"><div class="hdr-in">' + brand() + '<nav class="nav" aria-label="Primary"><ul>' + nav + '</ul></nav>' + controls() +
       '<a class="btn btn-sm hdr-cta" href="#/contact"><span>Enquire</span>' + I('arrow') + '</a>' +

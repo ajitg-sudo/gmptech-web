@@ -2,8 +2,8 @@
 // Copies GMP's official photographs into assets/img and switches the site to local files.
 import fs from 'node:fs'; import path from 'node:path'; import vm from 'node:vm';
 const file = 'js/data/site.js'; const src = fs.readFileSync(file, 'utf8');
-const ctx = { window: {} }; vm.createContext(ctx); vm.runInContext(src, ctx);
-const G = ctx.window.GMP; fs.mkdirSync('assets/img', { recursive: true });
+const ctx = {}; ctx.window = ctx; vm.createContext(ctx); vm.runInContext(src, ctx);
+const G = ctx.GMP; fs.mkdirSync('assets/img', { recursive: true });
 let ok = 0;
 for (const p of Object.values(G.imgPaths)) {
   const url = G.config.remoteBase + encodeURI(p), out = path.join('assets/img', p.split('/').pop().replace(/ /g, '_'));

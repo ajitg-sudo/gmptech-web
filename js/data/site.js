@@ -5,7 +5,7 @@ window.GMP = window.GMP || {};
    Official GMP photographs are referenced from the company's own web server.
    Run `node scripts/download-images.mjs` on a machine with internet access to copy them
    into /assets/img and switch the site to local files (see README). */
-GMP.config = { useLocalImages: false, remoteBase: 'https://www.gmptech.net/', localBase: 'assets/img/' };
+GMP.config = { useLocalImages: true, remoteBase: 'https://www.gmptech.net/', localBase: 'assets/img/' };
 GMP.imgPaths = {
   factory:      'web/images/resource/Company Imgae.jpg',
   plant:        'web/images/resource/DSC_0021.JPG',
