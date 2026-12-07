@@ -1,0 +1,6 @@
+---
+deployment:
+  tasks:
+    - export DEPLOYPATH=/home/kalakary/public_html/gmptech/
+    - /bin/mkdir -p $DEPLOYPATH
+    - /bin/cp -R index.html .htaccess css js assets $DEPLOYPATH

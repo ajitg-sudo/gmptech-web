@@ -1,8 +1,8 @@
 name: Deploy to cPanel (kalakary.com/gmptech)
 
+# Disabled for automatic runs: deployment is done with cPanel Git Version Control (.cpanel.yml).
+# Manual-only; needs FTP_* secrets if you ever want to use it.
 on:
-  push:
-    branches: [main]
   workflow_dispatch:
 
 concurrency:
